@@ -1,12 +1,11 @@
-# Lightweight In-memory Token-Bucket Limiter
+# In-memory token-bucket rate limiter
 
-Crafted for simplicity, this token-bucket rate limiter operates entirely within memory, sans Redis or external dependencies. It leverages Python's standard library for all its needs.
+When you are building agent loops and watching token costs, you need to throttle API calls without spinning up Redis. This gives you a lightweight, time-injectable token bucket that runs entirely in memory.
 
-```python
-# Example usage
-#```
+This implementation relies strictly on the standard library. You get zero extra dependencies and no background services to manage, keeping your notebook-to-prod pipeline clean.
+
+```
 token-bucket.ts
 ```
-```
 
-Check out the accompanying test for a practical demonstration of how to implement and use this rate limiter.
+Check the test suite next to the implementation. It walks through the exact usage patterns and timing injections you will need when writing eval harnesses for your rate limits.
