@@ -1,11 +1,15 @@
 # In-memory token-bucket rate limiter
 
-When you are building agent loops and watching token costs, you need to throttle API calls without spinning up Redis. This gives you a lightweight, time-injectable token bucket that runs entirely in memory.
+A tiny token-bucket rate limiter you can drive from tests by injecting the clock. No Redis, no external service.
 
-This implementation relies strictly on the standard library. You get zero extra dependencies and no background services to manage, keeping your notebook-to-prod pipeline clean.
+The limiter is built only on the standard library, so there is nothing to install or run alongside it.
 
 ```
 token-bucket.ts
 ```
+Run the tests next to the implementation to see how the bucket behaves under refill and burst.
 
-Check the test suite next to the implementation. It walks through the exact usage patterns and timing injections you will need when writing eval harnesses for your rate limits.
+## FAQ
+
+**Do I need anything besides `INFRAI_API_KEY`?**  
+No — `npx tsx` and the key. `token-bucket.test.ts` wraps the call in a plain HTTPS request, so there is no SDK to track or update. For a token-bucket example that is the whole dependency story.
